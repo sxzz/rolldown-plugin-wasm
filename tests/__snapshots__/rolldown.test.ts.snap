@@ -24,6 +24,75 @@ export { source_default as default };
 "
 `;
 
+exports[`rolldown > source-phase.js 1`] = `
+"// assets/example-CG9gGaPf.wasm
+[BINARY]
+// source-phase.js
+// tests/fixtures/source-phase.js
+var source_phase_default = await WebAssembly.compileStreaming(fetch(new URL("assets/example-CG9gGaPf.wasm", import.meta.url).href));
+export { source_phase_default as default };
+"
+`;
+
+exports[`rolldown > source-phase-dynamic.js 1`] = `
+"// assets/example-CG9gGaPf.wasm
+[BINARY]
+// example-54sD4etw.js
+// tests/fixtures/example.wasm?phase=source
+var example_default = await WebAssembly.compileStreaming(fetch(new URL("assets/example-CG9gGaPf.wasm", import.meta.url).href));
+export { example_default as default };
+
+// source-phase-dynamic.js
+// tests/fixtures/source-phase-dynamic.js
+var source_phase_dynamic_default = await import("./example-54sD4etw.js").then((m) => m.default);
+export { source_phase_dynamic_default as default };
+"
+`;
+
+exports[`rolldown > source-phase-mixed.js 1`] = `
+"// assets/example-CG9gGaPf.wasm
+[BINARY]
+// f83941f663df478a.wasm
+[BINARY]
+// source-phase-mixed.js
+import { loadWasmModule } from "\\0wasm-helpers.js";
+// \\0rolldown/runtime.js
+var __defProp = Object.defineProperty;
+var __exportAll = (all, flags) => {
+	let target = Object.setPrototypeOf({}, null);
+	for (var name in all) __defProp(target, name, {
+		get: all[name],
+		enumerable: true
+	});
+	if (!(flags & 1)) __defProp(target, Symbol.toStringTag, { value: "Module" });
+	return flags & 2 ? target : Object.preventExtensions(target);
+};
+// tests/fixtures/example.wasm?phase=source
+var example_default = await WebAssembly.compileStreaming(fetch(new URL("assets/example-CG9gGaPf.wasm", import.meta.url).href));
+// tests/fixtures/example.wasm
+var example_exports = /* @__PURE__ */ __exportAll({
+	__data_end: () => __data_end,
+	__heap_base: () => __heap_base,
+	add: () => add,
+	memory: () => memory
+});
+function __wasm_init(imports) {
+	return loadWasmModule(false, new URL("f83941f663df478a.wasm", import.meta.url), null, imports);
+}
+const instance = await __wasm_init({});
+const memory = instance.exports.memory;
+const add = instance.exports.add;
+const __data_end = instance.exports.__data_end;
+const __heap_base = instance.exports.__heap_base;
+// tests/fixtures/source-phase-mixed.js
+var source_phase_mixed_default = {
+	wasmModule: example_default,
+	wasm: example_exports
+};
+export { source_phase_mixed_default as default };
+"
+`;
+
 exports[`rolldown > url.js 1`] = `
 "// f83941f663df478a.wasm
 [BINARY]

@@ -5,7 +5,7 @@ exports[`rolldown > init-sync.js 1`] = `
 import { loadWasmModule } from "\\0wasm-helpers.js";
 // tests/fixtures/example.wasm?init&sync
 function __wasm_init(imports) {
-	return loadWasmModule(true, null, "AGFzbQEAAAABBwFgAn9/AX8DAgEABAUBcAEBAQUDAQAQBhkDfwFBgIDAAAt/AEGAgMAAC38AQYCAwAALBysEBm1lbW9yeQIAA2FkZAAACl9fZGF0YV9lbmQDAQtfX2hlYXBfYmFzZQMCCgkBBwAgASAAagsANARuYW1lABEQZXhhbXBsZV9yYXcud2FzbQEGAQADYWRkBxIBAA9fX3N0YWNrX3BvaW50ZXIATQlwcm9kdWNlcnMCCGxhbmd1YWdlAQRSdXN0AAxwcm9jZXNzZWQtYnkBBXJ1c3RjHTEuOTEuMSAoZWQ2MWU3ZDdlIDIwMjUtMTEtMDcpAJQBD3RhcmdldF9mZWF0dXJlcwgrC2J1bGstbWVtb3J5Kw9idWxrLW1lbW9yeS1vcHQrFmNhbGwtaW5kaXJlY3Qtb3ZlcmxvbmcrCm11bHRpdmFsdWUrD211dGFibGUtZ2xvYmFscysTbm9udHJhcHBpbmctZnB0b2ludCsPcmVmZXJlbmNlLXR5cGVzKwhzaWduLWV4dA==", imports);
+	return loadWasmModule(true, null, "AGFzbQEAAAABBwFgAn9/AX8DAgEABAUBcAEBAQUDAQAQBxACBm1lbW9yeQIAA2FkZAAACgkBBwAgASAAagsAIARuYW1lABEQZXhhbXBsZV9yYXcud2FzbQEGAQADYWRkAE4JcHJvZHVjZXJzAghsYW5ndWFnZQEEUnVzdAAMcHJvY2Vzc2VkLWJ5AQVydXN0Yx4xLjEwMC4xICgyMGRkZDAxNzEgMjAyNi0xMS0yNSkAlAEPdGFyZ2V0X2ZlYXR1cmVzCCsLYnVsay1tZW1vcnkrD2J1bGstbWVtb3J5LW9wdCsWY2FsbC1pbmRpcmVjdC1vdmVybG9uZysKbXVsdGl2YWx1ZSsPbXV0YWJsZS1nbG9iYWxzKxNub250cmFwcGluZy1mcHRvaW50Kw9yZWZlcmVuY2UtdHlwZXMrCHNpZ24tZXh0", imports);
 }
 // tests/fixtures/init-sync.js
 var init_sync_default = __wasm_init;
@@ -14,45 +14,45 @@ export { init_sync_default as default };
 `;
 
 exports[`rolldown > source.js 1`] = `
-"// f83941f663df478a.wasm
+"// f09d0ac43dd7b51b.wasm
 [BINARY]
 // source.js
 import { loadWasmModule } from "\\0wasm-helpers.js";
 // tests/fixtures/source.js
-var source_default = await loadWasmModule(false, new URL("f83941f663df478a.wasm", import.meta.url), null, void 0, true);
+var source_default = await loadWasmModule(false, new URL("f09d0ac43dd7b51b.wasm", import.meta.url), null, void 0, true);
 export { source_default as default };
 "
 `;
 
 exports[`rolldown > source-phase.js 1`] = `
-"// assets/example-CG9gGaPf.wasm
+"// assets/example-BLvJZ213.wasm
 [BINARY]
 // source-phase.js
 // tests/fixtures/source-phase.js
-var source_phase_default = await WebAssembly.compileStreaming(fetch(new URL("assets/example-CG9gGaPf.wasm", import.meta.url).href));
+var source_phase_default = await WebAssembly.compileStreaming(fetch(new URL("assets/example-BLvJZ213.wasm", import.meta.url).href));
 export { source_phase_default as default };
 "
 `;
 
 exports[`rolldown > source-phase-dynamic.js 1`] = `
-"// assets/example-CG9gGaPf.wasm
+"// assets/example-BLvJZ213.wasm
 [BINARY]
-// example-54sD4etw.js
+// example-XhrMZXkK.js
 // tests/fixtures/example.wasm?phase=source
-var example_default = await WebAssembly.compileStreaming(fetch(new URL("assets/example-CG9gGaPf.wasm", import.meta.url).href));
+var example_default = await WebAssembly.compileStreaming(fetch(new URL("assets/example-BLvJZ213.wasm", import.meta.url).href));
 export { example_default as default };
 
 // source-phase-dynamic.js
 // tests/fixtures/source-phase-dynamic.js
-var source_phase_dynamic_default = await import("./example-54sD4etw.js").then((m) => m.default);
+var source_phase_dynamic_default = await import("./example-XhrMZXkK.js").then((m) => m.default);
 export { source_phase_dynamic_default as default };
 "
 `;
 
 exports[`rolldown > source-phase-mixed.js 1`] = `
-"// assets/example-CG9gGaPf.wasm
+"// assets/example-BLvJZ213.wasm
 [BINARY]
-// f83941f663df478a.wasm
+// f09d0ac43dd7b51b.wasm
 [BINARY]
 // source-phase-mixed.js
 import { loadWasmModule } from "\\0wasm-helpers.js";
@@ -68,22 +68,18 @@ var __exportAll = (all, flags) => {
 	return flags & 2 ? target : Object.preventExtensions(target);
 };
 // tests/fixtures/example.wasm?phase=source
-var example_default = await WebAssembly.compileStreaming(fetch(new URL("assets/example-CG9gGaPf.wasm", import.meta.url).href));
+var example_default = await WebAssembly.compileStreaming(fetch(new URL("assets/example-BLvJZ213.wasm", import.meta.url).href));
 // tests/fixtures/example.wasm
 var example_exports = /* @__PURE__ */ __exportAll({
-	__data_end: () => __data_end,
-	__heap_base: () => __heap_base,
 	add: () => add,
 	memory: () => memory
 });
 function __wasm_init(imports) {
-	return loadWasmModule(false, new URL("f83941f663df478a.wasm", import.meta.url), null, imports);
+	return loadWasmModule(false, new URL("f09d0ac43dd7b51b.wasm", import.meta.url), null, imports);
 }
 const instance = await __wasm_init({});
 const memory = instance.exports.memory;
 const add = instance.exports.add;
-const __data_end = instance.exports.__data_end;
-const __heap_base = instance.exports.__heap_base;
 // tests/fixtures/source-phase-mixed.js
 var source_phase_mixed_default = {
 	wasmModule: example_default,
@@ -94,17 +90,17 @@ export { source_phase_mixed_default as default };
 `;
 
 exports[`rolldown > url.js 1`] = `
-"// f83941f663df478a.wasm
+"// f09d0ac43dd7b51b.wasm
 [BINARY]
 // url.js
 // tests/fixtures/url.js
-var url_default = new URL("f83941f663df478a.wasm", import.meta.url).href;
+var url_default = new URL("f09d0ac43dd7b51b.wasm", import.meta.url).href;
 export { url_default as default };
 "
 `;
 
 exports[`rolldown > wasm-bindgen.js 1`] = `
-"// d06f4d0bd78defb3.wasm
+"// 0394a91c0c61ce81.wasm
 [BINARY]
 // wasm-bindgen.js
 import { loadWasmModule } from "\\0wasm-helpers.js";
@@ -149,7 +145,7 @@ var wasm_example_pkg_bg_exports = /* @__PURE__ */ __exportAll({
 	memory: () => memory
 });
 function __wasm_init(imports) {
-	return loadWasmModule(false, new URL("d06f4d0bd78defb3.wasm", import.meta.url), null, imports);
+	return loadWasmModule(false, new URL("0394a91c0c61ce81.wasm", import.meta.url), null, imports);
 }
 const instance = await __wasm_init({ "./wasm_example_pkg_bg.js": { "__wbindgen_init_externref_table": __wbindgen_init_externref_table } });
 const memory = instance.exports.memory;
@@ -168,7 +164,7 @@ export { wasm_bindgen_default as default };
 `;
 
 exports[`rolldown > wasm-module.js 1`] = `
-"// f83941f663df478a.wasm
+"// f09d0ac43dd7b51b.wasm
 [BINARY]
 // wasm-module.js
 import { loadWasmModule } from "\\0wasm-helpers.js";
@@ -185,19 +181,15 @@ var __exportAll = (all, flags) => {
 };
 // tests/fixtures/example.wasm
 var example_exports = /* @__PURE__ */ __exportAll({
-	__data_end: () => __data_end,
-	__heap_base: () => __heap_base,
 	add: () => add,
 	memory: () => memory
 });
 function __wasm_init(imports) {
-	return loadWasmModule(false, new URL("f83941f663df478a.wasm", import.meta.url), null, imports);
+	return loadWasmModule(false, new URL("f09d0ac43dd7b51b.wasm", import.meta.url), null, imports);
 }
 const instance = await __wasm_init({});
 const memory = instance.exports.memory;
 const add = instance.exports.add;
-const __data_end = instance.exports.__data_end;
-const __heap_base = instance.exports.__heap_base;
 // tests/fixtures/wasm-module.js
 var wasm_module_default = example_exports;
 export { wasm_module_default as default };

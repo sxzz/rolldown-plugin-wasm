@@ -88,7 +88,9 @@ export function wasm(options: Options = {}): Plugin {
         ),
       ],
 
-      async handler(id) {
+      async handler(id, extraOptions) {
+        // Rolldown (>= 1.5) handles source phase imports natively
+        if (extraOptions?.phase === 'source') return
         if (id === HELPERS_ID) {
           return getHelpersModule(targetEnv || 'auto')
         }
@@ -153,7 +155,8 @@ export function wasm(options: Options = {}): Plugin {
 
     transform: {
       filter: [include(id(WASM_RE, { cleanUrl: true }))],
-      handler(code, id) {
+      handler(code, id, extraOptions) {
+        if (extraOptions?.phase === 'source') return
         const [file, , params] = parseId(id)
 
         const filepathPlaceholder = copies[file]

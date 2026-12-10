@@ -4,7 +4,7 @@ import { Buffer } from 'node:buffer'
 import { readFile } from 'node:fs/promises'
 import path from 'node:path'
 import process from 'node:process'
-import { createContext, SourceTextModule } from 'node:vm'
+import { createContext, SourceTextModule, SyntheticModule } from 'node:vm'
 import { rolldownBuild, testFixtures } from '@sxzz/test-utils'
 import { describe, expect, test } from 'vitest'
 import { wasm } from '../src/index.ts'
@@ -49,11 +49,13 @@ async function e2e(
   platform: 'node' | 'browser',
   maxFileSize?: number,
 ) {
-  const init = entry.includes('init')
-  const sync = entry.includes('sync')
-  const url = entry.includes('url')
-  const source = entry.includes('source')
-  const wasmBindgen = entry.includes('wasm-bindgen')
+  const name = path.basename(entry)
+  const init = name.includes('init')
+  const sync = name.includes('sync')
+  const url = name.includes('url')
+  const sourcePhaseMixed = name.includes('source-phase-mixed')
+  const source = name.includes('source')
+  const wasmBindgen = name.includes('wasm-bindgen')
 
   const { chunks } = await rolldownBuild(
     entry,
@@ -69,45 +71,59 @@ async function e2e(
         moduleSideEffects: false,
       },
     },
+    // keep `import.source()` targets in the entry chunk
+    { codeSplitting: false },
   )
 
   const code = chunks[0].code
   const buf = wasmBindgen ? pkgWasm : exampleWasm
 
-  const mod = new SourceTextModule(code, {
-    context: createContext({
-      URL,
-      console,
-      Buffer,
-      atob: platform === 'browser' ? atob : undefined,
-      fetch:
-        platform === 'browser' && maxFileSize === 0
-          ? async () => {
-              return new Response(await buf, {
-                headers: { 'Content-Type': 'application/wasm' },
-              })
-            }
-          : undefined,
-      process:
-        platform === 'node'
-          ? {
-              getBuiltinModule: (name: string) => {
-                if (name === 'buffer') return { Buffer }
-                else if (name === 'fs/promises') {
-                  return { readFile: () => buf }
-                }
+  const context = createContext({
+    URL,
+    console,
+    Buffer,
+    atob: platform === 'browser' ? atob : undefined,
+    fetch:
+      platform === 'browser' && maxFileSize === 0
+        ? async () => {
+            return new Response(await buf, {
+              headers: { 'Content-Type': 'application/wasm' },
+            })
+          }
+        : undefined,
+    process:
+      platform === 'node'
+        ? {
+            getBuiltinModule: (name: string) => {
+              if (name === 'buffer') return { Buffer }
+              else if (name === 'fs/promises') {
+                return { readFile: () => buf }
+              }
 
-                throw new Error(`Unsupported module: ${name}`)
-              },
-            }
-          : undefined,
-    }),
+              throw new Error(`Unsupported module: ${name}`)
+            },
+          }
+        : undefined,
+  })
+  const mod = new SourceTextModule(code, {
+    context,
     initializeImportMeta(meta) {
       meta.dirname = process.cwd()
       meta.url = new URL('..', import.meta.url).href
     },
   })
+  const wasmBuffer = await buf
   await mod.link((spec) => {
+    // Rolldown's native source phase output on the node platform
+    if (platform === 'node' && spec === 'node:fs') {
+      return new SyntheticModule(
+        ['readFileSync'],
+        function () {
+          this.setExport('readFileSync', () => wasmBuffer)
+        },
+        { context },
+      )
+    }
     throw new Error(`No imports expected: ${spec}`)
   })
   await mod.evaluate()
@@ -116,6 +132,9 @@ async function e2e(
   if (url) {
     expect(exported).a('string')
     expect(exported).match(/assets[/\\]\w{16}\.wasm$/)
+  } else if (sourcePhaseMixed) {
+    expect(exported.wasmModule).a('WebAssembly.Module')
+    expect(exported.wasm.add(1, 2)).toBe(3)
   } else if (source) {
     expect(exported).a('WebAssembly.Module')
     const instance = await WebAssembly.instantiate(

@@ -213,11 +213,11 @@ importers:
         specifier: ./examples/pkg
         version: link:examples/pkg
       tsdown:
-        specifier: ^0.23.9
-        version: 0.23.9(@arethetypeswrong/core@0.18.5)(publint@0.3.25)(typescript@6.0.3)
+        specifier: ^0.23.10
+        version: 0.23.10(@arethetypeswrong/core@0.18.5)(publint@0.3.25)(typescript@6.0.3)
       tsdown-preset-sxzz:
         specifier: ^0.7.1
-        version: 0.7.1(tsdown@0.23.9(@arethetypeswrong/core@0.18.5)(publint@0.3.25)(typescript@6.0.3))
+        version: 0.7.1(tsdown@0.23.10(@arethetypeswrong/core@0.18.5)(publint@0.3.25)(typescript@6.0.3))
       typescript:
         specifier: ^6.0.3
         version: 6.0.3
@@ -1132,15 +1132,6 @@ packages:
     resolution: {integrity: sha512-EjePK1srD3P08o2j4f0ExnylqRs5B9tJjcp9t1krH2qRi8CCdsYfwe9JgSLurFBWwq4uOlipzfk5fHNvwFKr8Q==}
     engines: {node: ^14.15.0 || ^16.10.0 || >=18.0.0}
 
-  dts-resolver@3.0.0:
-    resolution: {integrity: sha512-1T1f+z+4tl9XD+m+0HBgWoL/nm0bOIffyWaUuUSBlFg/86IWvfx+wjNaO/ybU0AJzG9/Mi5hBUgGV6zCmWEN7Q==}
-    engines: {node: ^22.18.0 || >=24.0.0}
-    peerDependencies:
-      oxc-resolver: '>=11.0.0'
-    peerDependenciesMeta:
-      oxc-resolver:
-        optional: true
-
   electron-to-chromium@1.5.505:
     resolution: {integrity: sha512-kxiBs+FZMQyYMRjM1JMxwC374KRfarCiFnNSlCkFPEUqFOn2oDc8l3Nq2fEEkCuZ/L67GLJiPlVJkcGQcmnCEQ==}
 
@@ -1980,15 +1971,15 @@ packages:
   resolve-pkg-maps@1.0.0:
     resolution: {integrity: sha512-seS2Tj26TBVOC2NIc2rOe2y2ZO7efxITtLZcGSOnHHNOQ7CkiUBfw0Iw2ck6xkIhPwLhKNLS8BO+hEpngQlqzw==}
 
-  rolldown-plugin-dts@0.30.5:
-    resolution: {integrity: sha512-mG66KL/fHhHhzBjRgz7Qu15KIT+7jUpUAd3Mk0bGFNVAmQGjwXFTGgk1VmHXM/MnOiAkL6PdFuOV8cKj3Qy4zw==}
+  rolldown-plugin-dts@0.31.0:
+    resolution: {integrity: sha512-SPVqnLmdRYVGBoKzMR2wr6sKGW5b5Ykt7tzWCzfypucTu2p8iAK0n3xZnIwdU89tF0qyX0UIUBmqz4cVAjHVOw==}
     engines: {node: ^22.18.0 || ^24.11.0 || >=26.0.0}
     peerDependencies:
       '@volar/typescript': ~2.4.0
       '@vue/language-core': ^3.2.0
-      rolldown: ^1.2.0
+      rolldown: ^1.5.0
       tsrs: '*'
-      typescript: ^5.0.0 || ^6.0.0 || ~7.0.0 || ~7.1.0-0
+      typescript: ^5.0.0 || ^6.0.0 || ~7.0.0 || ~7.1.0-0 || ~7.1.1-0
       vue-tsc: ^3.2.0
     peerDependenciesMeta:
       '@volar/typescript':
@@ -2104,14 +2095,14 @@ packages:
     peerDependencies:
       tsdown: ^0.22.0 || ^0.23.0-0
 
-  tsdown@0.23.9:
-    resolution: {integrity: sha512-pbihVDEv/VoOfe1U1ub1/MA7ha42F1D5Q4HjQyGPRlmqp7Y6QuWDYzr/7DNg4h20M1DFVHsOQ5JBWjZ2mt/S4Q==}
+  tsdown@0.23.10:
+    resolution: {integrity: sha512-xNdB3cr1deeYZl6if1b4GUcRN+3wO6bJSUj04Fd0Qtm6jWjQX29oybtPGSgDSqjt8qCOW6/qSwweK0qovOJnCw==}
     engines: {node: ^22.18.0 || ^24.11.0 || >=26.0.0}
     hasBin: true
     peerDependencies:
       '@arethetypeswrong/core': ^0.18.1
-      '@tsdown/css': 0.23.9
-      '@tsdown/exe': 0.23.9
+      '@tsdown/css': 0.23.10
+      '@tsdown/exe': 0.23.10
       '@vitejs/devtools': '*'
       publint: ^0.3.8
       tsx: '*'
@@ -3098,8 +3089,6 @@ snapshots:
       dequal: 2.0.3
 
   diff-sequences@29.6.3: {}
-
-  dts-resolver@3.0.0: {}
 
   electron-to-chromium@1.5.505: {}
 
@@ -4101,18 +4090,16 @@ snapshots:
 
   resolve-pkg-maps@1.0.0: {}
 
-  rolldown-plugin-dts@0.30.5(rolldown@1.4.0)(typescript@6.0.3):
+  rolldown-plugin-dts@0.31.0(rolldown@1.5.0)(typescript@6.0.3):
     dependencies:
-      dts-resolver: 3.0.0
       get-tsconfig: 5.0.0-beta.7
       obug: 3.0.0
-      rolldown: 1.4.0
+      rolldown: 1.5.0
       yuku: 0.30.1
     optionalDependencies:
       typescript: 6.0.3
     transitivePeerDependencies:
       - '@yuku-toolchain/wasm'
-      - oxc-resolver
 
   rolldown@1.4.0:
     dependencies:
@@ -4233,13 +4220,13 @@ snapshots:
     dependencies:
       typescript: 6.0.3
 
-  tsdown-preset-sxzz@0.7.1(tsdown@0.23.9(@arethetypeswrong/core@0.18.5)(publint@0.3.25)(typescript@6.0.3)):
+  tsdown-preset-sxzz@0.7.1(tsdown@0.23.10(@arethetypeswrong/core@0.18.5)(publint@0.3.25)(typescript@6.0.3)):
     dependencies:
       '@arethetypeswrong/core': 0.18.5
       publint: 0.3.25
-      tsdown: 0.23.9(@arethetypeswrong/core@0.18.5)(publint@0.3.25)(typescript@6.0.3)
+      tsdown: 0.23.10(@arethetypeswrong/core@0.18.5)(publint@0.3.25)(typescript@6.0.3)
 
-  tsdown@0.23.9(@arethetypeswrong/core@0.18.5)(publint@0.3.25)(typescript@6.0.3):
+  tsdown@0.23.10(@arethetypeswrong/core@0.18.5)(publint@0.3.25)(typescript@6.0.3):
     dependencies:
       cac: 7.1.1
       defu: 6.1.7
@@ -4248,8 +4235,8 @@ snapshots:
       import-without-cache: 0.4.1
       obug: 3.0.0
       picomatch: 4.0.7
-      rolldown: 1.4.0
-      rolldown-plugin-dts: 0.30.5(rolldown@1.4.0)(typescript@6.0.3)
+      rolldown: 1.5.0
+      rolldown-plugin-dts: 0.31.0(rolldown@1.5.0)(typescript@6.0.3)
       tinyexec: 1.5.1
       tinyglobby: 0.2.17
       tinyps: 0.5.2
@@ -4263,7 +4250,6 @@ snapshots:
       - '@volar/typescript'
       - '@vue/language-core'
       - '@yuku-toolchain/wasm'
-      - oxc-resolver
       - tsrs
       - vue-tsc
 

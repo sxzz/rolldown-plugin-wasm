@@ -1,7 +1,7 @@
 {
   "name": "rolldown-plugin-wasm",
   "type": "module",
-  "version": "0.3.2",
+  "version": "0.3.3",
   "description": "Rolldown plugin for WASM.",
   "author": "Kevin Deng <sxzz@sxzz.moe>",
   "license": "MIT",

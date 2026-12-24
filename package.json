@@ -34,7 +34,7 @@
   "devEngines": {
     "packageManager": {
       "name": "pnpm",
-      "version": "12.29.0",
+      "version": "12.30.1",
       "onFail": "download"
     }
   },
@@ -45,8 +45,8 @@
     "build:examples": "bash ./examples/build.sh",
     "dev": "tsdown --watch",
     "test": "NODE_OPTIONS=--experimental-vm-modules vitest --typecheck",
-    "typecheck": "tsc --noEmit",
-    "format": "prettier --cache --write .",
+    "typecheck": "tsrs --fast",
+    "format": "oxfmt",
     "release": "bumpp",
     "prepublishOnly": "pnpm run build"
   },
@@ -54,21 +54,19 @@
     "rolldown": "^1.0.0"
   },
   "devDependencies": {
-    "@sxzz/eslint-config": "^8.9.2",
-    "@sxzz/prettier-config": "^2.4.0",
+    "@sxzz/eslint-config": "^9.1.0",
     "@sxzz/test-utils": "^0.5.20",
     "@types/node": "^26.6.12",
     "bumpp": "^12.3.0",
-    "eslint": "^10.16.0",
-    "prettier": "^3.10.2",
-    "rolldown": "^1.5.0",
+    "eslint": "^10.17.0",
+    "oxfmt": "^0.84.0",
+    "rolldown": "^1.6.0",
     "test-pkg": "./examples/pkg",
-    "tsdown": "^0.23.10",
+    "tsdown": "^0.23.12",
     "tsdown-preset-sxzz": "^0.7.1",
+    "tsrs": "^7.1.0",
     "typescript": "^6.0.3",
-    "typescript-next": "npm:typescript@^7.0.2",
     "vitest": "^5.1.2",
-    "wasm-pack": "^0.15.1"
-  },
-  "prettier": "@sxzz/prettier-config"
+    "wasm-pack": "^0.15.2"
+  }
 }

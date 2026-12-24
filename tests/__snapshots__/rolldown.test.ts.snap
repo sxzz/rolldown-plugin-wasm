@@ -29,7 +29,19 @@ exports[`rolldown > source-phase.js 1`] = `
 [BINARY]
 // source-phase.js
 // tests/fixtures/source-phase.js
-var source_phase_default = await WebAssembly.compileStreaming(fetch(new URL("assets/example-BLvJZ213.wasm", import.meta.url).href));
+var source_phase_default = await fetch(new URL("assets/example-BLvJZ213.wasm", import.meta.url).href).then((response) => {
+	if (!response.ok) throw new TypeError(\`WebAssembly response has status code \${response.status}\`);
+	const compileOptions = {
+		builtins: ["js-string"],
+		importedStringConstants: "wasm:js/string-constants"
+	};
+	const compile = () => response.arrayBuffer().then((bytes) => WebAssembly.compile(bytes, compileOptions));
+	if (typeof WebAssembly.compileStreaming === "function" && response.headers.get("content-type")?.toLowerCase() === "application/wasm") return WebAssembly.compileStreaming(response, compileOptions).catch((error) => {
+		if (error instanceof TypeError && !response.bodyUsed && !response.body?.locked) return compile();
+		throw error;
+	});
+	return compile();
+});
 export { source_phase_default as default };
 "
 `;
@@ -37,14 +49,26 @@ export { source_phase_default as default };
 exports[`rolldown > source-phase-dynamic.js 1`] = `
 "// assets/example-BLvJZ213.wasm
 [BINARY]
-// example-XhrMZXkK.js
+// example-B4DTkQJ0.js
 // tests/fixtures/example.wasm?phase=source
-var example_default = await WebAssembly.compileStreaming(fetch(new URL("assets/example-BLvJZ213.wasm", import.meta.url).href));
+var example_default = await fetch(new URL("assets/example-BLvJZ213.wasm", import.meta.url).href).then((response) => {
+	if (!response.ok) throw new TypeError(\`WebAssembly response has status code \${response.status}\`);
+	const compileOptions = {
+		builtins: ["js-string"],
+		importedStringConstants: "wasm:js/string-constants"
+	};
+	const compile = () => response.arrayBuffer().then((bytes) => WebAssembly.compile(bytes, compileOptions));
+	if (typeof WebAssembly.compileStreaming === "function" && response.headers.get("content-type")?.toLowerCase() === "application/wasm") return WebAssembly.compileStreaming(response, compileOptions).catch((error) => {
+		if (error instanceof TypeError && !response.bodyUsed && !response.body?.locked) return compile();
+		throw error;
+	});
+	return compile();
+});
 export { example_default as default };
 
 // source-phase-dynamic.js
 // tests/fixtures/source-phase-dynamic.js
-var source_phase_dynamic_default = await import("./example-XhrMZXkK.js").then((m) => m.default);
+var source_phase_dynamic_default = await import("./example-B4DTkQJ0.js").then((m) => m.default);
 export { source_phase_dynamic_default as default };
 "
 `;
@@ -68,7 +92,19 @@ var __exportAll = (all, flags) => {
 	return flags & 2 ? target : Object.preventExtensions(target);
 };
 // tests/fixtures/example.wasm?phase=source
-var example_default = await WebAssembly.compileStreaming(fetch(new URL("assets/example-BLvJZ213.wasm", import.meta.url).href));
+var example_default = await fetch(new URL("assets/example-BLvJZ213.wasm", import.meta.url).href).then((response) => {
+	if (!response.ok) throw new TypeError(\`WebAssembly response has status code \${response.status}\`);
+	const compileOptions = {
+		builtins: ["js-string"],
+		importedStringConstants: "wasm:js/string-constants"
+	};
+	const compile = () => response.arrayBuffer().then((bytes) => WebAssembly.compile(bytes, compileOptions));
+	if (typeof WebAssembly.compileStreaming === "function" && response.headers.get("content-type")?.toLowerCase() === "application/wasm") return WebAssembly.compileStreaming(response, compileOptions).catch((error) => {
+		if (error instanceof TypeError && !response.bodyUsed && !response.body?.locked) return compile();
+		throw error;
+	});
+	return compile();
+});
 // tests/fixtures/example.wasm
 var example_exports = /* @__PURE__ */ __exportAll({
 	add: () => add,
